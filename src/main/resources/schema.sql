@@ -57,7 +57,7 @@ CREATE TABLE archivos (
     entidad_tipo  VARCHAR(20)  NOT NULL,
     entidad_id    BIGINT       NOT NULL,
     nombre        VARCHAR(255) NOT NULL,
-    url           VARCHAR(500) NOT NULL,
+    url           VARCHAR(2000) NOT NULL,
     CONSTRAINT ck_archivos_entidad_tipo
         CHECK (entidad_tipo IN ('UNIDAD', 'SEMANA', 'TAREA')),
     CONSTRAINT ck_archivos_url CHECK (url <> '')

@@ -483,6 +483,7 @@
     background: transparent;
     border: 0;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .week-file-icon img {

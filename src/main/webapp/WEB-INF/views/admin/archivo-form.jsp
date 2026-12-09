@@ -4,7 +4,7 @@
     <div class="card-body">
         <p class="section-kicker" id="archivoFormKicker">Nuevo</p>
         <h2 class="h4 mb-2" id="archivoFormTitulo">Registrar archivo</h2>
-        <p class="text-secondary small mb-4">Sube un PDF, imagen o documento y asócialo a una tarea.</p>
+        <p class="text-secondary small mb-4">Sube un archivo o registra un enlace y asócialo a una tarea.</p>
 
         <form id="archivoForm" method="post" action="${pageContext.request.contextPath}/admin/archivos"
               enctype="multipart/form-data">
@@ -16,6 +16,18 @@
                 <input class="form-control" type="text" id="nombre" name="nombre" required maxlength="255">
             </div>
             <div class="mb-3">
+                <label class="form-label" for="tipo">Tipo</label>
+                <select class="form-select" id="tipo" name="tipo">
+                    <option value="archivo">Archivo</option>
+                    <option value="enlace">Enlace</option>
+                </select>
+            </div>
+            <div class="mb-3" id="enlaceWrap" hidden>
+                <label class="form-label" for="enlace">Enlace</label>
+                <input class="form-control" type="url" id="enlace" name="enlace"
+                       maxlength="2000" placeholder="https://ejemplo.com/pagina">
+            </div>
+            <div class="mb-3" id="archivoWrap">
                 <label class="form-label" for="archivo">Archivo</label>
                 <p id="archivoActualWrap" class="archivo-actual" hidden>
                     Archivo actual: <span id="archivoActualNombre"></span>
@@ -121,6 +133,10 @@
         const form = document.getElementById("archivoForm");
         const input = document.getElementById("archivo");
         const preview = document.getElementById("filePreview");
+        const tipo = document.getElementById("tipo");
+        const enlace = document.getElementById("enlace");
+        const enlaceWrap = document.getElementById("enlaceWrap");
+        const archivoWrap = document.getElementById("archivoWrap");
         const idArchivo = document.getElementById("idArchivo");
         const actualWrap = document.getElementById("archivoActualWrap");
         const actualNombre = document.getElementById("archivoActualNombre");
@@ -134,6 +150,9 @@
                 return true;
             }
             if (input && input.files && input.files.length > 0) {
+                return true;
+            }
+            if (enlace && enlace.value.trim() !== "") {
                 return true;
             }
             if (!form) {
@@ -155,14 +174,28 @@
             cancelar.classList.toggle("is-hidden", !formularioTieneDatos());
         }
 
+        function esEnlace() {
+            return tipo && tipo.value === "enlace";
+        }
+
+        function sincronizarTipo() {
+            const enlaceActivo = esEnlace();
+            if (enlaceWrap) enlaceWrap.hidden = !enlaceActivo;
+            if (archivoWrap) archivoWrap.hidden = enlaceActivo;
+            if (enlace) enlace.required = enlaceActivo;
+            if (input) input.required = !enlaceActivo && !(idArchivo && idArchivo.value.trim() !== "");
+        }
+
         function modoNuevo() {
             if (idArchivo) idArchivo.value = "";
-            if (input) input.required = true;
+            if (tipo) tipo.value = "archivo";
+            if (enlace) enlace.value = "";
             if (actualWrap) actualWrap.hidden = true;
             if (actualNombre) actualNombre.textContent = "";
             if (kicker) kicker.textContent = "Nuevo";
             if (titulo) titulo.textContent = "Registrar archivo";
             if (preview && previewDefault) preview.innerHTML = previewDefault;
+            sincronizarTipo();
             actualizarVisibilidadCancelar();
         }
 
@@ -178,10 +211,10 @@
             if (idArchivo) idArchivo.value = datos.id || "";
             if (nombre) nombre.value = datos.nombre || "";
             if (tarea) tarea.value = datos.tarea || "";
-            if (input) {
-                input.value = "";
-                input.required = false;
-            }
+            if (tipo) tipo.value = datos.tipo === "enlace" ? "enlace" : "archivo";
+            if (enlace) enlace.value = datos.tipo === "enlace" ? (datos.url || "") : "";
+            if (input) input.value = "";
+            sincronizarTipo();
             if (actualNombre) actualNombre.textContent = datos.nombre || "";
             if (actualWrap) actualWrap.hidden = false;
             if (kicker) kicker.textContent = "Editar";
@@ -193,8 +226,12 @@
             }
         };
 
-        if (input) input.required = true;
+        sincronizarTipo();
         actualizarVisibilidadCancelar();
+        if (tipo) tipo.addEventListener("change", function () {
+            sincronizarTipo();
+            actualizarVisibilidadCancelar();
+        });
 
         if (form) {
             form.addEventListener("input", actualizarVisibilidadCancelar);

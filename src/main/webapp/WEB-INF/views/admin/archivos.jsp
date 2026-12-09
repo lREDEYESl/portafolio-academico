@@ -237,9 +237,14 @@
                                          data-unidad="<c:out value='${unidadLabel}'/>"
                                          data-semana="<c:out value='${ctxTarea.semanaId}'/>"
                                          data-tarea="<c:out value='${ctxTarea.id}'/>"
-                                         data-nombre="<c:out value='${archivo.nombre}'/>">
+                                         data-nombre="<c:out value='${archivo.nombre}'/>"
+                                         data-tipo="${archivo.enlaceExterno ? 'enlace' : 'archivo'}"
+                                         data-url="<c:out value='${archivo.url}'/>">
                                         <div class="archivo-card-head">
                                             <c:choose>
+                                                <c:when test="${archivo.enlaceExterno}">
+                                                    <span class="archivo-thumb-fallback" aria-hidden="true">[LINK]</span>
+                                                </c:when>
                                                 <c:when test="${fn:endsWith(ruta, '.png') or fn:endsWith(ruta, '.jpg') or fn:endsWith(ruta, '.jpeg')}">
                                                     <img src="${archivo.url}"
                                                          alt="<c:out value='${archivo.nombre}'/>"
@@ -278,7 +283,8 @@
                                             <a class="archivo-btn is-preview"
                                                href="${archivo.url}"
                                                target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-eye retro-icon" aria-hidden="true"></i> VER
+                                                <i class="fa-solid ${archivo.enlaceExterno ? 'fa-up-right-from-square' : 'fa-eye'} retro-icon" aria-hidden="true"></i>
+                                                ${archivo.enlaceExterno ? 'ABRIR' : 'VER'}
                                             </a>
                                             <button type="button" class="archivo-btn is-edit js-archivo-modificar">
                                                 <i class="fa-solid fa-pen retro-icon" aria-hidden="true"></i> EDITAR
@@ -353,7 +359,9 @@
             window.entrarEdicionArchivo({
                 id: card.getAttribute("data-id") || "",
                 nombre: card.getAttribute("data-nombre") || "",
-                tarea: card.getAttribute("data-tarea") || ""
+                tarea: card.getAttribute("data-tarea") || "",
+                tipo: card.getAttribute("data-tipo") || "archivo",
+                url: card.getAttribute("data-url") || ""
             });
         });
     }());

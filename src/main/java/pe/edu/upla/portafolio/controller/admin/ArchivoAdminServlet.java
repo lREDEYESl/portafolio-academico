@@ -15,6 +15,8 @@ import pe.edu.upla.portafolio.service.SupabaseStorageService;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Locale;
@@ -79,6 +81,10 @@ public class ArchivoAdminServlet extends HttpServlet {
             actualizarArchivo(request, Integer.parseInt(idArchivo.trim()));
             return;
         }
+        if (quiereEnlace(request)) {
+            archivoDAO.insertar(leerEnlace(request));
+            return;
+        }
         Archivo nuevo = leerYSubirArchivo(request, true);
         archivoDAO.insertar(nuevo);
     }
@@ -95,24 +101,93 @@ public class ArchivoAdminServlet extends HttpServlet {
             nombreVisible = existente.getNombre();
         }
 
+        boolean eraEnlace = existente.isEnlaceExterno();
+        String urlAnterior = existente.getUrl();
         existente.setId((long) id);
         existente.setNombre(nombreVisible.trim());
         existente.setEntidadTipo("TAREA");
         existente.setEntidadId(Long.parseLong(request.getParameter("tarea_id")));
 
+        if (quiereEnlace(request)) {
+            existente.setUrl(normalizarEnlace(request.getParameter("enlace")));
+            archivoDAO.actualizar(existente);
+            if (!eraEnlace) {
+                borrarStorage(urlAnterior);
+            }
+            return;
+        }
+
+        if (eraEnlace && !tieneArchivoNuevo(request.getPart("archivo"))) {
+            throw new ServletException("Debe seleccionar un archivo para reemplazar el enlace.");
+        }
+
         if (tieneArchivoNuevo(request.getPart("archivo"))) {
-            String urlAnterior = existente.getUrl();
             Archivo subido = leerYSubirArchivo(request, false);
             existente.setUrl(subido.getUrl());
-            try {
-                storageService.eliminarArchivoFisico(urlAnterior);
-            } catch (IOException e) {
-                throw new ServletException(
-                        "El archivo nuevo se subió, pero no se pudo borrar el anterior en Storage.", e);
+            archivoDAO.actualizar(existente);
+            if (!eraEnlace) {
+                borrarStorage(urlAnterior);
             }
+            return;
         }
 
         archivoDAO.actualizar(existente);
+    }
+
+    private boolean quiereEnlace(HttpServletRequest request) {
+        return "enlace".equalsIgnoreCase(request.getParameter("tipo"));
+    }
+
+    private Archivo leerEnlace(HttpServletRequest request) throws ServletException {
+        String nombreVisible = request.getParameter("nombre");
+        if (nombreVisible == null || nombreVisible.isBlank()) {
+            throw new ServletException("Debe indicar un nombre para el enlace.");
+        }
+
+        Archivo archivo = new Archivo();
+        archivo.setEntidadTipo("TAREA");
+        archivo.setEntidadId(Long.parseLong(request.getParameter("tarea_id")));
+        archivo.setNombre(nombreVisible.trim());
+        archivo.setUrl(normalizarEnlace(request.getParameter("enlace")));
+        return archivo;
+    }
+
+    private String normalizarEnlace(String raw) throws ServletException {
+        if (raw == null || raw.isBlank()) {
+            throw new ServletException("Debe indicar un enlace.");
+        }
+        String valor = raw.trim();
+        if (!valor.regionMatches(true, 0, "http://", 0, 7)
+                && !valor.regionMatches(true, 0, "https://", 0, 8)) {
+            valor = "https://" + valor;
+        }
+        if (valor.length() > 2000) {
+            throw new ServletException("El enlace supera los 2000 caracteres.");
+        }
+
+        URI uri;
+        try {
+            uri = new URI(valor);
+        } catch (URISyntaxException e) {
+            throw new ServletException("El enlace no es válido.");
+        }
+        String scheme = uri.getScheme();
+        if (scheme == null
+                || (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme))
+                || uri.getHost() == null
+                || uri.getHost().isBlank()) {
+            throw new ServletException("El enlace debe apuntar a una página http o https.");
+        }
+        return valor;
+    }
+
+    private void borrarStorage(String url) throws ServletException, InterruptedException {
+        try {
+            storageService.eliminarArchivoFisico(url);
+        } catch (IOException e) {
+            throw new ServletException(
+                    "El registro se actualizó, pero no se pudo borrar el archivo anterior en Storage.", e);
+        }
     }
 
     private boolean tieneArchivoNuevo(Part filePart) {
@@ -165,11 +240,13 @@ public class ArchivoAdminServlet extends HttpServlet {
         if (existente == null) {
             return;
         }
-        try {
-            storageService.eliminarArchivoFisico(existente.getUrl());
-        } catch (IOException e) {
-            throw new ServletException(
-                    "No se pudo eliminar el archivo físico en Storage. El registro en PostgreSQL se conservó.", e);
+        if (!existente.isEnlaceExterno()) {
+            try {
+                storageService.eliminarArchivoFisico(existente.getUrl());
+            } catch (IOException e) {
+                throw new ServletException(
+                        "No se pudo eliminar el archivo físico en Storage. El registro en PostgreSQL se conservó.", e);
+            }
         }
         archivoDAO.eliminar(id);
     }

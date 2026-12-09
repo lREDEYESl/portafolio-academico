@@ -221,11 +221,11 @@
                                     </div>
                                     <p class="cyber-copy"><c:out value="${tarea.descripcion}"/></p>
                                     <p class="cyber-kicker">
-                                        <i class="fa-solid fa-paperclip me-1"></i> Archivos adjuntos
+                                        <i class="fa-solid fa-paperclip me-1"></i> Archivos y enlaces
                                     </p>
                                     <c:choose>
                                         <c:when test="${empty tarea.archivos}">
-                                            <span class="cyber-copy mb-0">Sin archivos adjuntos</span>
+                                            <span class="cyber-copy mb-0">Sin archivos ni enlaces</span>
                                         </c:when>
                                         <c:otherwise>
                                             <div class="week-evidence-grid">
@@ -235,6 +235,14 @@
                                                         <span class="cyber-frame" aria-hidden="true"></span>
                                                         <div class="archivo-thumb">
                                                             <c:choose>
+                                                                <c:when test="${archivo.enlaceExterno}">
+                                                                    <a class="week-file-icon"
+                                                                       href="${archivo.url}"
+                                                                       target="_blank"
+                                                                       rel="noopener noreferrer">
+                                                                        <i class="fa-solid fa-link"></i>
+                                                                    </a>
+                                                                </c:when>
                                                                 <c:when test="${fn:endsWith(ruta, '.png') or fn:endsWith(ruta, '.jpg') or fn:endsWith(ruta, '.jpeg')}">
                                                                     <button type="button" class="week-file-icon"
                                                                             data-lightbox="${archivo.url}"
@@ -261,18 +269,30 @@
                                                         </div>
                                                         <h3 class="week-file-name"><c:out value="${archivo.nombre}"/></h3>
                                                         <div class="card-actions">
-                                                            <button type="button" class="cyber-btn"
-                                                                    data-lightbox="${archivo.url}"
-                                                                    data-lightbox-alt="<c:out value='${archivo.nombre}'/>">
-                                                                <i class="fa-solid fa-eye"></i> VER
-                                                            </button>
-                                                            <a class="cyber-btn is-ghost"
-                                                               href="${archivo.url}"
-                                                               target="_blank"
-                                                               rel="noopener noreferrer"
-                                                               download>
-                                                                <i class="fa-solid fa-download"></i> DESCARGAR
-                                                            </a>
+                                                            <c:choose>
+                                                                <c:when test="${archivo.enlaceExterno}">
+                                                                    <a class="cyber-btn"
+                                                                       href="${archivo.url}"
+                                                                       target="_blank"
+                                                                       rel="noopener noreferrer">
+                                                                        <i class="fa-solid fa-up-right-from-square"></i> ABRIR
+                                                                    </a>
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    <button type="button" class="cyber-btn"
+                                                                            data-lightbox="${archivo.url}"
+                                                                            data-lightbox-alt="<c:out value='${archivo.nombre}'/>">
+                                                                        <i class="fa-solid fa-eye"></i> VER
+                                                                    </button>
+                                                                    <a class="cyber-btn is-ghost"
+                                                                       href="${archivo.url}"
+                                                                       target="_blank"
+                                                                       rel="noopener noreferrer"
+                                                                       download>
+                                                                        <i class="fa-solid fa-download"></i> DESCARGAR
+                                                                    </a>
+                                                                </c:otherwise>
+                                                            </c:choose>
                                                         </div>
                                                     </article>
                                                 </c:forEach>

@@ -1,5 +1,7 @@
 package pe.edu.upla.portafolio.model;
 
+import java.util.Locale;
+
 public class Archivo {
 
     private Long id;
@@ -58,5 +60,14 @@ public class Archivo {
 
     public void setTareaTitulo(String tareaTitulo) {
         this.tareaTitulo = tareaTitulo;
+    }
+
+    public boolean isEnlaceExterno() {
+        if (url == null) {
+            return false;
+        }
+        String valor = url.trim().toLowerCase(Locale.ROOT);
+        boolean http = valor.startsWith("http://") || valor.startsWith("https://");
+        return http && !valor.contains("/storage/v1/object/");
     }
 }
