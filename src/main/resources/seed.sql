@@ -54,7 +54,8 @@ INSERT INTO semanas (unidad_id, titulo, contenido) VALUES
 (3, 'Semana 12', 'Cierre de integración: definición de los modos de transmisión entre arquitecturas.'),
 (4, 'Semana 13', 'Frameworks de arquitectura de software y su relación con normas internacionales.'),
 (4, 'Semana 14', 'Selección e implementación de frameworks para obtener la arquitectura adecuada del software.'),
-(4, 'Semana 15', 'Cierre del curso: evidencias finales, estándares de implementación y presentación del portafolio.');
+(4, 'Semana 15', 'Cierre del curso: evidencias finales, estándares de implementación y presentación del portafolio.'),
+(4, 'Semana 16', 'Sustentación final del portafolio: presentación de la arquitectura implementada, consolidación de evidencias y revisión del cumplimiento de estándares.');
 
 INSERT INTO tareas (semana_id, titulo, descripcion, fecha_limite)
 SELECT s.id, v.titulo, v.descripcion, v.fecha_limite::date

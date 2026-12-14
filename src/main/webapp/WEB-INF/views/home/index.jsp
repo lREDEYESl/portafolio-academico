@@ -58,7 +58,7 @@
                             </div>
                             <div class="cyber-stats-grid">
                                 <div class="cyber-stat"><strong>04</strong><span>Unidades</span></div>
-                                <div class="cyber-stat"><strong>15</strong><span>Semanas</span></div>
+                                <div class="cyber-stat"><strong>16</strong><span>Semanas</span></div>
                                 <div class="cyber-stat"><strong>MVC</strong><span>Arquitectura</span></div>
                                 <div class="cyber-stat"><strong>JSP</strong><span>Interfaz</span></div>
                             </div>

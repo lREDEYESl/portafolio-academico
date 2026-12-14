@@ -60,6 +60,10 @@
         <c:set var="questWeekTitle" value="Implementación de la Arquitectura utilizando Frameworks"/>
         <c:set var="questWeekLore" value="Boss final. Se ensamblan patrones, comunicación y principios. Se despliega con el framework elegido y se evalúa con métricas de calidad. El portafolio debe demostrar que la arquitectura corre, no solo que se dibujó."/>
     </c:when>
+    <c:when test="${semana.titulo == 'Semana 16'}">
+        <c:set var="questWeekTitle" value="Sustentación y entrega final del portafolio"/>
+        <c:set var="questWeekLore" value="Créditos finales. Se sustenta la arquitectura implementada, se consolidan las evidencias del curso y se entrega el portafolio completo para la revisión académica."/>
+    </c:when>
     <c:otherwise>
         <c:set var="questWeekTitle" value="${semana.titulo}"/>
         <c:set var="questWeekLore" value="${semana.contenido}"/>

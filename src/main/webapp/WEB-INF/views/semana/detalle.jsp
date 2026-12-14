@@ -155,6 +155,13 @@
                                     <li><strong>Evaluación y Optimización:</strong> Métricas de calidad y cumplimiento final de los requisitos.</li>
                                 </ul>
                             </c:when>
+                            <c:when test="${semana.titulo == 'Semana 16'}">
+                                <ul class="mb-0">
+                                    <li><strong>Sustentación:</strong> Presentación de la arquitectura implementada y de las decisiones de diseño.</li>
+                                    <li><strong>Evidencias:</strong> Consolidación de entregables, artefactos y capturas del portafolio.</li>
+                                    <li><strong>Cierre:</strong> Verificación del cumplimiento de estándares y retroalimentación final.</li>
+                                </ul>
+                            </c:when>
                             <c:otherwise>
                                 <ul class="mb-0">
                                     <li>Revisa el material adjunto para esta semana.</li>
