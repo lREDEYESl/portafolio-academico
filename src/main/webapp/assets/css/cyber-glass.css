@@ -415,6 +415,7 @@
 }
 
 .week-detail-stage .week-pill:hover,
+.week-detail-stage .week-pill:focus-visible,
 .week-detail-stage .week-pill.is-active {
     color: #fff !important;
     background: rgba(45, 226, 230, 0.18) !important;
@@ -871,16 +872,17 @@
     border-color: rgba(0, 243, 255, 0.85);
 }
 
-@media (min-width: 769px) {
+@media (min-width: 900px) {
     .contacto-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
         gap: 2rem;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 899.98px) {
     .contacto-grid {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
     }
 }
 

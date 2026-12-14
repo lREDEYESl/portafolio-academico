@@ -448,45 +448,138 @@
 
 /* Lightbox */
 .cyber-lightbox {
-    width: min(920px, 94vw);
-    max-height: 92vh;
+    width: min(1280px, 96vw);
+    height: min(94vh, 1200px);
+    height: min(94dvh, 1200px);
+    max-width: 96vw;
+    max-height: 94vh;
+    max-height: 94dvh;
     padding: 0;
     border: 2px solid var(--deck-cyan);
     background: #070814;
     box-shadow: var(--deck-glow);
     color: #f1f3ff;
+    overflow: hidden;
+}
+
+.cyber-lightbox[open] {
+    display: flex;
+    flex-direction: column;
 }
 
 .cyber-lightbox::backdrop {
-    background: rgba(4, 6, 16, 0.82);
-}
-
-.cyber-lightbox img {
-    display: block;
-    width: 100%;
-    max-height: 78vh;
-    object-fit: contain;
-    background: #050510;
+    background: rgba(4, 6, 16, 0.88);
 }
 
 .cyber-lightbox-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 0.85rem;
+    gap: 0.5rem 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid rgba(45, 226, 230, 0.35);
+    background: rgba(5, 5, 16, 0.96);
     font-family: var(--deck-pixel);
     font-size: 0.42rem;
+    letter-spacing: 0.06em;
+    color: var(--deck-cyan);
+}
+
+.cyber-lightbox-title {
+    text-shadow: 0 0 8px rgba(45, 226, 230, 0.55);
+}
+
+.cyber-lightbox-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cyber-lightbox-btn {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--deck-pixel);
+    font-size: 0.48rem;
+    line-height: 1;
+    color: #e6ffff;
+    background: rgba(45, 226, 230, 0.08);
+    border: 2px solid var(--deck-cyan);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.cyber-lightbox-btn:hover,
+.cyber-lightbox-btn:focus-visible {
+    color: #fff;
+    background: rgba(45, 226, 230, 0.26);
+    text-shadow: 0 0 8px var(--deck-cyan);
+    outline: none;
 }
 
 .cyber-lightbox-close {
-    font-family: var(--deck-pixel);
-    font-size: 0.42rem;
+    color: #ffe6f7;
+    background: rgba(255, 46, 196, 0.1);
+    border-color: var(--deck-magenta);
+}
+
+.cyber-lightbox-close:hover,
+.cyber-lightbox-close:focus-visible {
+    background: rgba(255, 46, 196, 0.28);
+    text-shadow: 0 0 8px var(--deck-magenta);
+}
+
+.cyber-lightbox-level {
+    min-width: 3.4rem;
+    padding: 0.35rem 0.25rem;
+    text-align: center;
     color: #f1f3ff;
-    background: transparent;
-    border: 2px solid var(--deck-yellow);
-    padding: 0.4rem 0.65rem;
-    cursor: pointer;
+    border: 1px dashed rgba(45, 226, 230, 0.45);
+}
+
+.cyber-lightbox-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(0deg, rgba(45, 226, 230, 0.03) 0 1px, transparent 1px 4px),
+        #050510;
+    cursor: zoom-in;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cyber-lightbox-stage.is-zoomed {
+    cursor: grab;
+}
+
+.cyber-lightbox-stage.is-dragging {
+    cursor: grabbing;
+}
+
+.cyber-lightbox-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+    pointer-events: auto;
+}
+
+.cyber-lightbox-stage.is-dragging img {
+    transition: none;
 }
 
 .puntos-clave-panel ul {
@@ -805,6 +898,30 @@
     }
 
     .cyber-lightbox {
-        width: min(100vw - 1rem, 920px);
+        width: calc(100vw - 0.75rem);
+        max-width: calc(100vw - 0.75rem);
+        height: calc(100dvh - 0.75rem);
+        max-height: calc(100dvh - 0.75rem);
+    }
+
+    .cyber-lightbox-bar {
+        justify-content: center;
+        padding: 0.5rem;
+    }
+
+    .cyber-lightbox-title {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cyber-lightbox-tools {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cyber-lightbox-btn {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        font-size: 0.5rem;
     }
 }

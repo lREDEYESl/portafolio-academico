@@ -5,7 +5,7 @@
 <html lang="es">
 <head>
     <jsp:include page="/WEB-INF/views/includes/head.jsp"/>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/cyber-glass.css?v=20261028">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/cyber-glass.css?v=20261213">
 </head>
 <body class="week-detail-body">
     <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>

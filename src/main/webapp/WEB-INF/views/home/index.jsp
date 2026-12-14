@@ -7,7 +7,7 @@
 <html lang="es">
 <head>
     <jsp:include page="/WEB-INF/views/includes/head.jsp"/>
-    <link rel="stylesheet" href="<%= ctx %>/assets/css/cyber-glass.css?v=20260919w">
+    <link rel="stylesheet" href="<%= ctx %>/assets/css/cyber-glass.css?v=20261213">
 </head>
 <body class="cyber-home-body">
     <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>

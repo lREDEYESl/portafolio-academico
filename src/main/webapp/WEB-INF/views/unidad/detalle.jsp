@@ -4,7 +4,7 @@
 <html lang="es">
 <head>
     <jsp:include page="/WEB-INF/views/includes/head.jsp"/>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/unit-detail-cyber.css?v=20261028">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/unit-detail-cyber.css?v=20261213">
 </head>
 <body>
     <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>
@@ -35,34 +35,36 @@
                         <p class="unit-detail-copy"><c:out value="${questUnitLore}"/></p>
                         <p class="unit-detail-copy"><c:out value="${unidad.descripcion}"/></p>
                         <p class="unit-detail-kicker">Video de apoyo</p>
-                        <div class="ratio ratio-16x9 unit-video cyber-video">
-                            <c:choose>
-                                <c:when test="${unidad.id == 1}">
-                                    <iframe src="https://www.youtube.com/embed/ElMnHDSFaCw"
-                                            title="Fundamentos de arquitectura de software"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen></iframe>
-                                </c:when>
-                                <c:when test="${unidad.id == 2}">
-                                    <iframe src="https://www.youtube.com/embed/UI6lqHOVHic"
-                                            title="Modelado UML y POO"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen></iframe>
-                                </c:when>
-                                <c:when test="${unidad.id == 3}">
-                                    <iframe src="https://www.youtube.com/embed/-MTSQjw5DrM"
-                                            title="APIs y comunicación entre arquitecturas"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen></iframe>
-                                </c:when>
-                                <c:otherwise>
-                                    <iframe src="https://www.youtube.com/embed/rFVYgb7vnP0"
-                                            title="Frameworks y estándares de implementación"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen></iframe>
-                                </c:otherwise>
-                            </c:choose>
+                        <c:choose>
+                            <c:when test="${unidad.id == 1}">
+                                <c:set var="videoId" value="RJsLcC3JeDY"/>
+                                <c:set var="videoTitulo" value="Fundamentos de arquitectura de software"/>
+                            </c:when>
+                            <c:when test="${unidad.id == 2}">
+                                <c:set var="videoId" value="UsEx2L-E6-Y"/>
+                                <c:set var="videoTitulo" value="Estilos y patrones de arquitectura"/>
+                            </c:when>
+                            <c:when test="${unidad.id == 3}">
+                                <c:set var="videoId" value="YA_Ym0viBcs"/>
+                                <c:set var="videoTitulo" value="Modelado, diagramas C4 y calidad"/>
+                            </c:when>
+                            <c:otherwise>
+                                <c:set var="videoId" value="GDXrdZlzdHg"/>
+                                <c:set var="videoTitulo" value="Frameworks e implementación con Java y Spring"/>
+                            </c:otherwise>
+                        </c:choose>
+                        <div class="unit-video cyber-video">
+                            <iframe src="https://www.youtube.com/embed/${videoId}"
+                                    title="${videoTitulo}"
+                                    loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen></iframe>
                         </div>
+                        <a class="unit-video-fallback"
+                           href="https://www.youtube.com/watch?v=${videoId}"
+                           target="_blank"
+                           rel="noopener noreferrer">[ ABRIR EN YOUTUBE ↗ ]</a>
                     </article>
                     <article class="unit-detail-panel is-plan">
                         <span class="unit-detail-frame" aria-hidden="true"></span>

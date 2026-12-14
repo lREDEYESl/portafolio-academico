@@ -79,5 +79,5 @@
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="<%= ctx %>/assets/js/app.js"></script>
 <script src="<%= ctx %>/assets/js/retro-effects.js"></script>
-<script src="<%= ctx %>/assets/js/cyber-deck.js"></script>
+<script src="<%= ctx %>/assets/js/cyber-deck.js?v=20261213"></script>
 <script src="<%= ctx %>/assets/js/npc-guide.js?v=20260919p"></script>

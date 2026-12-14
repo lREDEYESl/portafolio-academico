@@ -2077,16 +2077,17 @@ p span,
     text-align: center;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 900px) {
     .contacto-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
         gap: 2rem;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 899.98px) {
     .contacto-grid {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
     }
 }
 
@@ -2111,6 +2112,10 @@ body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+}
+
+body {
+    overflow-x: clip;
 }
 
 main,
@@ -2372,6 +2377,68 @@ h1, h2, h3, h4,
     .npc-guide {
         right: 10px;
         left: 10px;
+    }
+}
+
+/* ============================================================
+   Pulido visual: legibilidad, foco y ritmo (misma temática)
+   ============================================================ */
+.week-detail-stage .cyber-copy,
+.puntos-clave-panel li,
+.unit-detail-copy,
+.lore-copy {
+    line-height: 1.65;
+}
+
+.week-detail-stage .cyber-copy,
+.puntos-clave-panel ul {
+    max-width: 70ch;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+}
+
+.cyber-btn:focus-visible,
+.unit-detail-btn:focus-visible,
+.week-pill:focus-visible,
+.cyber-lightbox-btn:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-app,
+.breadcrumb-app .breadcrumb {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+}
+
+.week-file-name,
+.archivo-nombre,
+.unit-detail-week-title {
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+@media (max-width: 575.98px) {
+    .npc-guide:not(.is-open) .npc-avatar {
+        width: 44px;
+        height: 44px;
+        opacity: 0.88;
+    }
+
+    .npc-guide:not(.is-open) .npc-avatar-face {
+        font-size: 1.4rem;
+    }
+
+    .footer-app {
+        padding-bottom: 4.5rem;
     }
 }
 
