@@ -4,7 +4,7 @@
 <html lang="es">
 <head>
     <jsp:include page="/WEB-INF/views/includes/head.jsp"/>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/unit-detail-cyber.css?v=20261213">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/unit-detail-cyber.css?v=20261213b">
 </head>
 <body>
     <jsp:include page="/WEB-INF/views/includes/navbar.jsp"/>
@@ -76,9 +76,9 @@
                     </article>
                 </div>
 
-                <c:set var="stepBtnClass" value="unit-detail-btn"/>
-                <c:set var="stepGhostClass" value="is-ghost"/>
-                <%@ include file="/WEB-INF/views/includes/unit-step-nav.jsp" %>
+                <nav class="nav-dock is-solo" aria-label="Navegación entre unidades">
+                    <%@ include file="/WEB-INF/views/includes/unit-step-nav.jsp" %>
+                </nav>
 
                 <div class="unit-detail-weeks-head">
                     <div>

@@ -2426,6 +2426,234 @@ summary:focus-visible {
     hyphens: auto;
 }
 
+/* ============================================================
+   HUD Navigation Dock: semanas (principal) + unidades (secundario)
+   ============================================================ */
+.nav-dock {
+    position: relative;
+    width: 100%;
+    margin: 1.75rem 0 0.5rem;
+    padding: 1rem 1.1rem;
+    background: rgba(15, 20, 30, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 243, 255, 0.18);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+
+.nav-dock::before,
+.nav-dock::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.nav-dock::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--neon-cyan);
+    border-left: 2px solid var(--neon-cyan);
+}
+
+.nav-dock::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 2px solid #ff2ec4;
+    border-bottom: 2px solid #ff2ec4;
+}
+
+.unit-detail-stage .nav-dock.is-solo {
+    margin: 0 0 2rem;
+    padding: 0.8rem 1rem;
+}
+
+.nav-dock-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-dock-row .is-prev {
+    justify-self: start;
+}
+
+.nav-dock-row .is-next {
+    justify-self: end;
+}
+
+.nav-dock-row.is-units {
+    gap: 0.75rem;
+}
+
+.nav-dock-row.is-weeks + .nav-dock-row.is-units {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(0, 243, 255, 0.2);
+}
+
+.nav-dock-btn,
+.nav-dock-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    white-space: nowrap;
+    text-decoration: none;
+    font-family: var(--font-retro);
+    text-transform: uppercase;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-dock-btn {
+    padding: 0.5rem 0.95rem;
+    color: #e6ffff;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    background: rgba(0, 243, 255, 0.08);
+    border: 1px solid var(--neon-cyan);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.nav-dock-btn:hover,
+.nav-dock-btn:focus-visible {
+    color: #fff;
+    background: rgba(0, 243, 255, 0.24);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.nav-dock-center {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.2rem 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-retro);
+    line-height: 1.15;
+    transition: text-shadow 0.2s ease;
+}
+
+.nav-dock-label {
+    color: #9aa3b8;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.nav-dock-link {
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+}
+
+.nav-dock-center:hover .nav-dock-link,
+.nav-dock-center:focus-visible .nav-dock-link {
+    color: #fff;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.nav-dock-chip {
+    padding: 0.28rem 0.65rem;
+    color: #c9d3e6;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    background: transparent;
+    border: 1px solid rgba(255, 46, 196, 0.45);
+}
+
+.nav-dock-chip.is-center {
+    color: #9aa3b8;
+    border-color: rgba(0, 243, 255, 0.25);
+}
+
+.nav-dock-chip:hover,
+.nav-dock-chip:focus-visible {
+    color: #fff;
+    background: rgba(255, 46, 196, 0.16);
+    border-color: #ff2ec4;
+    text-shadow: 0 0 8px #ff2ec4;
+}
+
+.nav-dock-chip.is-center:hover,
+.nav-dock-chip.is-center:focus-visible {
+    background: rgba(0, 243, 255, 0.12);
+    border-color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.nav-dock-btn.is-disabled,
+.nav-dock-chip.is-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    color: #c9d3e6;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: transparent;
+    text-shadow: none;
+}
+
+/* Pestañas de semanas: mismo lenguaje y scroll suave sin desborde */
+.week-detail-stage .week-rail,
+.unit-detail-stage .week-rail {
+    max-width: 100%;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 243, 255, 0.35) transparent;
+}
+
+.week-detail-stage .week-pill,
+.unit-detail-stage .week-pill {
+    scroll-snap-align: start;
+}
+
+@media (max-width: 767.98px) {
+    .nav-dock {
+        padding: 0.85rem 0.75rem;
+    }
+
+    .nav-dock-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+    }
+
+    .nav-dock-center,
+    .nav-dock-chip.is-center {
+        grid-column: 1 / -1;
+        order: -1;
+        justify-self: center;
+        text-align: center;
+    }
+
+    .nav-dock-btn,
+    .nav-dock-chip:not(.is-center) {
+        width: 100%;
+        justify-content: center;
+        min-height: 2.75rem;
+    }
+
+    .nav-dock-btn {
+        padding: 0.5rem 0.4rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+    }
+
+    .nav-dock-chip {
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        padding: 0.3rem 0.4rem;
+    }
+
+    .nav-dock-row .is-prev,
+    .nav-dock-row .is-next {
+        justify-self: stretch;
+    }
+}
+
 @media (max-width: 575.98px) {
     .npc-guide:not(.is-open) .npc-avatar {
         width: 44px;

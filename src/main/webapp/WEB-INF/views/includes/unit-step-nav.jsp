@@ -1,32 +1,31 @@
-<nav class="week-step-nav unit-step-nav" aria-label="Unidad anterior y siguiente">
+<div class="nav-dock-row is-units" role="group" aria-label="Unidad anterior y siguiente">
     <c:choose>
         <c:when test="${not empty unidadAnterior}">
-            <a class="${stepBtnClass} ${stepGhostClass} week-step-btn"
+            <a class="nav-dock-chip is-prev"
                href="${pageContext.request.contextPath}/unidad/detalle?id=${unidadAnterior.id}">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                Unidad anterior
+                <span aria-hidden="true">«</span> Unidad anterior
             </a>
         </c:when>
         <c:otherwise>
-            <span class="${stepBtnClass} ${stepGhostClass} week-step-btn is-disabled" aria-disabled="true">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                Unidad anterior
+            <span class="nav-dock-chip is-prev is-disabled" aria-disabled="true">
+                <span aria-hidden="true">«</span> Unidad anterior
             </span>
         </c:otherwise>
     </c:choose>
+    <a class="nav-dock-chip is-center" href="${pageContext.request.contextPath}/unidades">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Todas las unidades
+    </a>
     <c:choose>
         <c:when test="${not empty unidadSiguiente}">
-            <a class="${stepBtnClass} week-step-btn"
+            <a class="nav-dock-chip is-next"
                href="${pageContext.request.contextPath}/unidad/detalle?id=${unidadSiguiente.id}">
-                Unidad siguiente
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                Unidad siguiente <span aria-hidden="true">»</span>
             </a>
         </c:when>
         <c:otherwise>
-            <span class="${stepBtnClass} week-step-btn is-disabled" aria-disabled="true">
-                Unidad siguiente
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span class="nav-dock-chip is-next is-disabled" aria-disabled="true">
+                Unidad siguiente <span aria-hidden="true">»</span>
             </span>
         </c:otherwise>
     </c:choose>
-</nav>
+</div>
